@@ -1,0 +1,200 @@
+Personalized Networking Assistant
+=================================
+
+Project Structure
+
+
+personalized-networking-assistant/
+
+│
+├── app/
+│
+│   ├── main.py
+│   │   └── FastAPI application entry point
+│   │
+│   ├── api/
+│   │   ├── routes.py
+│   │   │   └── API endpoint definitions
+│   │   └── __init__.py
+│   │
+│   ├── models/
+│   │   ├── schemas.py
+│   │   │   └── Pydantic request validation models
+│   │   └── __init__.py
+│   │
+│   ├── services/
+│   │   ├── gemini_client.py
+│   │   │   └── Google Gemini API integration
+│   │   │
+│   │   ├── event_analyzer.py
+│   │   │   └── Extracts themes from event descriptions
+│   │   │
+│   │   ├── conversation_generator.py
+│   │   │   └── Generates personalized conversation starters
+│   │   │
+│   │   ├── fact_checker.py
+│   │   │   └── Wikipedia-based fact verification
+│   │   │
+│   │   ├── history_logger.py
+│   │   │   └── Stores generated conversation history
+│   │   │
+│   │   ├── feedback_logger.py
+│   │   │   └── Stores user feedback
+│   │   │
+│   │   └── __init__.py
+│   │
+│   ├── data/
+│   │   ├── history.json
+│   │   │   └── Generated conversation records
+│   │   └── feedback.json
+│   │       └── User feedback records
+│   │
+│   └── __init__.py
+│
+├── frontend/
+│   └── streamlit_app.py
+│       └── Streamlit user interface
+│
+├── tests/
+│   ├── test_api.py
+│   │   └── FastAPI endpoint tests
+│   ├── test_event.py
+│   │   └── Event analyzer unit tests
+│   ├── test_fact.py
+│   │   └── Fact checker unit tests
+│   └── __init__.py
+│
+├── docs/
+│   └── Additional project documentation
+│
+├── .env.example
+│   └── Environment variable template
+│
+├── requirements.txt
+│   └── Python package dependencies
+│
+├── pytest.ini
+│   └── Pytest configuration
+│
+├── README.md
+│   └── Project overview and setup instructions
+│
+├── .gitignore
+│   └── Git ignored files configuration
+│
+└── structure.txt
+    └── Project architecture reference
+
+
+
+Application Flow
+================
+
+User
+ │
+ ▼
+Streamlit Frontend
+ │
+ ▼
+FastAPI Backend
+ │
+ ├── Event Analyzer
+ ├── Conversation Generator
+ ├── Fact Checker
+ ├── History Logger
+ └── Feedback Logger
+ │
+ ▼
+Google Gemini API
+ │
+ ▼
+JSON Local Storage
+
+
+
+Module Responsibilities
+=======================
+
+
+main.py
+-------
+- Creates FastAPI application
+- Registers API routes
+
+
+routes.py
+---------
+- Defines REST API endpoints
+- Receives frontend requests
+- Connects requests to service modules
+
+
+schemas.py
+----------
+- Defines Pydantic request models
+- Validates API input data
+
+
+gemini_client.py
+----------------
+- Connects to Google Gemini API
+- Handles AI-generated responses
+
+
+event_analyzer.py
+-----------------
+- Analyzes event descriptions
+- Extracts important themes and topics
+
+
+conversation_generator.py
+-------------------------
+- Generates personalized conversation starters
+- Uses themes and user interests
+
+
+fact_checker.py
+---------------
+- Connects with Wikipedia API
+- Verifies requested topics
+
+
+history_logger.py
+-----------------
+- Stores generated conversation sessions
+- Manages history.json
+
+
+feedback_logger.py
+------------------
+- Stores user feedback
+- Manages feedback.json
+
+
+streamlit_app.py
+----------------
+- Provides the frontend interface
+- Sends requests to FastAPI
+- Displays generated results
+
+
+test_api.py
+-----------
+- Tests API availability
+- Tests conversation generation endpoint
+
+
+test_event.py
+-------------
+- Tests event analysis functionality
+
+
+test_fact.py
+------------
+- Tests fact verification functionality
+
+
+pytest.ini
+----------
+- Configures pytest execution
+- Enables application imports during testing
